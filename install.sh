@@ -6,7 +6,8 @@ set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 UID_NUM="$(id -u)"
-EXT_UUID="spacemouse-focus@3dconnexion.local"
+EXT_UUID="spacemouse-focus@gmart3d.github.io"
+OLD_EXT_UUID="spacemouse-focus@3dconnexion.local"   # ancien identifiant (avant 2026-11)
 
 say() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
 
@@ -14,7 +15,7 @@ if [[ "${1:-}" == "--uninstall" ]]; then
     say "Arrêt et suppression du service utilisateur"
     systemctl --user disable --now spacemouse.service 2>/dev/null || true
     rm -f ~/.config/systemd/user/spacemouse.service ~/.local/share/applications/spacemouse-settings.desktop
-    rm -rf ~/.local/share/gnome-shell/extensions/"$EXT_UUID"
+    rm -rf ~/.local/share/gnome-shell/extensions/"$EXT_UUID" ~/.local/share/gnome-shell/extensions/"$OLD_EXT_UUID"
     systemctl --user daemon-reload
     say "Fichiers système (sudo)"
     sudo rm -f /etc/udev/rules.d/70-spacemouse.rules /etc/modules-load.d/uhid.conf \
@@ -52,7 +53,20 @@ sed "s|@INSTALL_DIR@|$DIR|g" "$DIR/gui/data/spacemouse-settings.desktop" \
 if [[ "${XDG_CURRENT_DESKTOP:-}" == *GNOME* ]]; then
     say "Extension GNOME (application active + menus radiaux sous le curseur)"
     mkdir -p ~/.local/share/gnome-shell/extensions
-    rm -rf ~/.local/share/gnome-shell/extensions/"$EXT_UUID"
+    # Migration depuis l'ancien identifiant : ses fichiers sont supprimés, mais son
+    # entrée dans enabled-extensions est laissée. La retirer désactiverait tout de
+    # suite l'extension encore chargée ; sans fichiers, elle est ignorée à la reconnexion.
+    rm -rf ~/.local/share/gnome-shell/extensions/"$OLD_EXT_UUID" ~/.local/share/gnome-shell/extensions/"$EXT_UUID"
+    python3 - "$EXT_UUID" <<'PY'
+import ast, subprocess, sys
+new = sys.argv[1]
+cur = subprocess.run(["gsettings", "get", "org.gnome.shell", "enabled-extensions"],
+                     capture_output=True, text=True).stdout.strip()
+lst = list(ast.literal_eval(cur)) if cur.startswith("[") else []
+if new not in lst:
+    lst.append(new)
+subprocess.run(["gsettings", "set", "org.gnome.shell", "enabled-extensions", str(lst)], check=True)
+PY
     cp -r "$DIR/gnome-extension/$EXT_UUID" ~/.local/share/gnome-shell/extensions/
     gnome-extensions enable "$EXT_UUID" 2>/dev/null \
         || echo "L'extension sera active après une déconnexion/reconnexion de la session."
