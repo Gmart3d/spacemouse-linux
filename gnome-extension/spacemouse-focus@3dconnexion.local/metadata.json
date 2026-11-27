@@ -1,0 +1,8 @@
+{
+  "uuid": "spacemouse-focus@3dconnexion.local",
+  "name": "SpaceMouse Focus",
+  "description": "Expose la fenêtre active (classe, titre, PID) sur D-Bus pour le driver SpaceMouse (profils par application sous Wayland).",
+  "shell-version": ["45", "46", "47", "48", "49"],
+  "version": 2,
+  "url": "https://github.com/Gmart3d/spacemouse-linux"
+}

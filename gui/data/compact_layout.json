@@ -1,0 +1,17 @@
+{
+  "_comment": "SpaceMouse Compact / SpaceNavigator / SpaceMouse Wireless, relevé sur la photo produit (vue de dessus). Repère : 1600 x 1600, centre (800, 830). Socle argenté large (r 700), module noir (r 605), anneau bleu fin (r 490) avec 4 repères N/E/S/O, grand dôme brillant (r 378). Deux boutons en croissant ('arc' : centre, rayon médian, épaisseur, secteur en degrés ; 'rect' = boîte englobante pour les étiquettes).",
+  "canvas": [1600, 1600],
+  "body": {
+    "circle": {"center": [800, 830], "radius": 605},
+    "base_ring": {"center": [800, 830], "radius": 700, "color": "silver"}
+  },
+  "puck": {"center": [800, 830], "ring_radius": 490, "ring_width": 16, "cap_radius": 378, "cap_inner": 0, "dome": true, "ticks": true},
+  "brand": [800, 1478],
+  "buttons": {
+    "1": {"rect": [187, 551, 135, 558], "shape": "arc", "label": "1", "hint": "Bouton gauche",
+          "arc": {"center": [800, 830], "radius": 574, "width": 74, "start": 152, "end": 208}},
+    "2": {"rect": [1278, 551, 135, 558], "shape": "arc", "label": "2", "hint": "Bouton droit",
+          "arc": {"center": [800, 830], "radius": 574, "width": 74, "start": -28, "end": 28}}
+  },
+  "notes": "Deux boutons croissants sans marquage, nommés 1 (gauche) et 2 (droit). Pas d'écran, pas de pavé de vues. Logo sérigraphié sombre en bas du socle argenté."
+}

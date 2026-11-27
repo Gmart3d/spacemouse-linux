@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=SpaceMouse Settings
+Name[fr]=Réglages SpaceMouse
+Comment=Configure the 3Dconnexion SpaceMouse: application profiles, buttons, radial menus
+Comment[fr]=Configurer le SpaceMouse 3Dconnexion : profils par application, boutons, menus radiaux
+Exec=python3 @INSTALL_DIR@/gui/spacemouse_settings.py
+Icon=input-gaming
+Terminal=false
+Categories=Settings;HardwareSettings;GTK;GNOME;
+Keywords=3Dconnexion;SpaceMouse;3D;souris;
+StartupNotify=true
+StartupWMClass=org.spacemouse.Settings

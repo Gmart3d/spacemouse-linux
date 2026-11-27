@@ -1,0 +1,362 @@
+{
+  "_comment": "SpaceMouse Pro / Pro Wireless, relevé sur la photo produit (vue de dessus). Repère : 600 x 600. Rectangles = [x, y, largeur, hauteur] ; 'tilt' en degrés (sens horaire) ; 'r' = rayon de coin imposé ; 'plateau' = capuchon à deux niveaux (collerette sombre + face supérieure claire). Touches 1-4 : 'wedge' = secteur d'anneau aux coins arrondis autour de la cuvette du capuchon (center, r_inner, r_outer, start/end en degrés, corner) ; leur boîte englobante est calculée. Silhouette sablier : tête ronde large, taille, large repose-poignet. Validé par validate_layout.py (scratchpad).",
+  "canvas": [
+    600,
+    600
+  ],
+  "body": {
+    "shade": "charcoal_radial",
+    "outline": [
+      [
+        258,
+        78
+      ],
+      [
+        342,
+        78
+      ],
+      [
+        398,
+        98
+      ],
+      [
+        432,
+        130
+      ],
+      [
+        450,
+        172
+      ],
+      [
+        455,
+        225
+      ],
+      [
+        447,
+        272
+      ],
+      [
+        427,
+        312
+      ],
+      [
+        405,
+        352
+      ],
+      [
+        397,
+        386
+      ],
+      [
+        401,
+        414
+      ],
+      [
+        409,
+        452
+      ],
+      [
+        413,
+        492
+      ],
+      [
+        404,
+        517
+      ],
+      [
+        368,
+        530
+      ],
+      [
+        232,
+        530
+      ],
+      [
+        196,
+        517
+      ],
+      [
+        187,
+        492
+      ],
+      [
+        191,
+        452
+      ],
+      [
+        199,
+        414
+      ],
+      [
+        203,
+        386
+      ],
+      [
+        195,
+        352
+      ],
+      [
+        173,
+        312
+      ],
+      [
+        153,
+        272
+      ],
+      [
+        145,
+        225
+      ],
+      [
+        150,
+        172
+      ],
+      [
+        168,
+        130
+      ],
+      [
+        202,
+        98
+      ]
+    ],
+    "corner_radius": 30,
+    "top_strip": [
+      [
+        254,
+        80
+      ],
+      [
+        346,
+        80
+      ],
+      [
+        334,
+        170
+      ],
+      [
+        266,
+        170
+      ]
+    ]
+  },
+  "puck": {
+    "center": [
+      300,
+      243
+    ],
+    "ring_radius": 62,
+    "ring_width": 7,
+    "cap_radius": 54,
+    "cap_inner": 45
+  },
+  "brand_top": [
+    300,
+    146
+  ],
+  "buttons": {
+    "1": {
+      "shape": "wedge",
+      "label": "1",
+      "wedge": {
+        "center": [
+          300,
+          243
+        ],
+        "r_inner": 107,
+        "r_outer": 155,
+        "corner": 7,
+        "start": -153.5,
+        "end": -134.0
+      }
+    },
+    "2": {
+      "shape": "wedge",
+      "label": "2",
+      "wedge": {
+        "center": [
+          300,
+          243
+        ],
+        "r_inner": 107,
+        "r_outer": 155,
+        "corner": 7,
+        "start": -131.0,
+        "end": -107.5
+      }
+    },
+    "3": {
+      "shape": "wedge",
+      "label": "3",
+      "wedge": {
+        "center": [
+          300,
+          243
+        ],
+        "r_inner": 107,
+        "r_outer": 155,
+        "corner": 7,
+        "start": -72.5,
+        "end": -49.0
+      }
+    },
+    "4": {
+      "shape": "wedge",
+      "label": "4",
+      "wedge": {
+        "center": [
+          300,
+          243
+        ],
+        "r_inner": 107,
+        "r_outer": 155,
+        "corner": 7,
+        "start": -46.0,
+        "end": -26.5
+      }
+    },
+    "ESC": {
+      "rect": [
+        148,
+        202,
+        46,
+        28
+      ],
+      "shape": "key",
+      "tilt": -24,
+      "r": 9,
+      "plateau": true
+    },
+    "SHIFT": {
+      "rect": [
+        161,
+        232,
+        28,
+        48
+      ],
+      "shape": "pill",
+      "r": 14,
+      "vertical_text": true,
+      "plateau": true
+    },
+    "CTRL": {
+      "rect": [
+        193,
+        226,
+        40,
+        28
+      ],
+      "shape": "key",
+      "tilt": -11,
+      "r": 9,
+      "plateau": true
+    },
+    "ALT": {
+      "rect": [
+        186,
+        272,
+        46,
+        27
+      ],
+      "shape": "key",
+      "tilt": -8,
+      "r": 9,
+      "plateau": true
+    },
+    "MENU": {
+      "rect": [
+        196,
+        306,
+        52,
+        25
+      ],
+      "shape": "pill",
+      "tilt": -6,
+      "r": 12,
+      "plateau": true
+    },
+    "ROTATION": {
+      "rect": [
+        378,
+        201,
+        32,
+        30
+      ],
+      "shape": "square",
+      "tilt": 10,
+      "r": 9,
+      "plateau": true,
+      "label": "⟲",
+      "hint": "Verrou rotation"
+    },
+    "T": {
+      "rect": [
+        415,
+        199,
+        30,
+        28
+      ],
+      "shape": "square",
+      "tilt": 18,
+      "r": 9,
+      "plateau": true,
+      "label": "T",
+      "sub": "B"
+    },
+    "ROLL+": {
+      "rect": [
+        385,
+        235,
+        36,
+        28
+      ],
+      "shape": "square",
+      "tilt": 8,
+      "r": 9,
+      "plateau": true,
+      "label": "⟳",
+      "hint": "Roulis"
+    },
+    "F": {
+      "rect": [
+        372,
+        266,
+        31,
+        28
+      ],
+      "shape": "square",
+      "tilt": 7,
+      "r": 9,
+      "plateau": true,
+      "label": "F",
+      "sub": "BK"
+    },
+    "R": {
+      "rect": [
+        405,
+        266,
+        30,
+        28
+      ],
+      "shape": "square",
+      "tilt": 10,
+      "r": 9,
+      "plateau": true,
+      "label": "R",
+      "sub": "L"
+    },
+    "FIT": {
+      "rect": [
+        361,
+        302,
+        52,
+        25
+      ],
+      "shape": "pill",
+      "tilt": 8,
+      "r": 12,
+      "plateau": true
+    }
+  },
+  "notes": "Touches à double fonction (appui long) : T→B, R→L, F→BK. Pas d'écran LCD sur ce modèle. Bandeau noir vernis en haut (top_strip) avec le logo argenté (brand_top). Touches 1-4 : coins d'éventail (wedge) entre la cuvette (r 106) et l'épaule du corps (r 152), 1 et 4 plus bas et fortement inclinés."
+}

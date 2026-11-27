@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.tmp
+# Dépôts tiers clonés pour référence (licences et dépôts propres, voir README)
+third_party/

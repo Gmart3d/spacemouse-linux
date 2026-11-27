@@ -1,0 +1,17 @@
+[Unit]
+Description=SpaceMouse open source driver (daemon)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -m daemon.main
+WorkingDirectory=@INSTALL_DIR@
+Restart=on-failure
+RestartSec=2
+Environment=PYTHONUNBUFFERED=1
+# Fenêtre des menus radiaux en X11 (XWayland) : permet de la placer sous le curseur sans l'extension
+Environment=GDK_BACKEND=x11
+
+[Install]
+WantedBy=graphical-session.target

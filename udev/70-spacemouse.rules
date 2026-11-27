@@ -1,0 +1,20 @@
+# LIBINPUT_IGNORE_DEVICE : le bureau (libinput/Mutter) ignore le SpaceMouse, le curseur ne bouge plus.
+# Numérotée 70 : doit passer AVANT 73-seat-late.rules (systemd) qui applique le tag uaccess.
+# SpaceMouse (3Dconnexion) : accès hidraw et evdev pour l'utilisateur de la session.
+# Le tag "uaccess" fait poser une ACL par systemd-logind sur le device de l'utilisateur actif.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="256f", TAG+="uaccess", ENV{ID_SPACEMOUSE}="1"
+SUBSYSTEM=="input", ATTRS{idVendor}=="256f", TAG+="uaccess", ENV{ID_SPACEMOUSE}="1", ENV{LIBINPUT_IGNORE_DEVICE}="1"
+# Interface 0 (écran LCD, classe vendeur) : accès libusb
+SUBSYSTEM=="usb", ATTRS{idVendor}=="256f", TAG+="uaccess"
+# Anciens produits 3Dconnexion vendus sous l'ID Logitech
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c62*", TAG+="uaccess"
+SUBSYSTEM=="input", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c62*", TAG+="uaccess", ENV{LIBINPUT_IGNORE_DEVICE}="1"
+# SpaceMouse en Bluetooth (bus HID 0005) : mêmes droits et même neutralisation souris
+SUBSYSTEM=="hidraw", KERNELS=="0005:256F:*", TAG+="uaccess"
+SUBSYSTEM=="input", KERNELS=="0005:256F:*", TAG+="uaccess", ENV{LIBINPUT_IGNORE_DEVICE}="1"
+# SpaceMouse virtuel créé par le daemon via uhid (pas de parent USB : on matche le nom du device HID)
+SUBSYSTEM=="hidraw", KERNELS=="0003:256F:*", TAG+="uaccess"
+SUBSYSTEM=="input", KERNELS=="0003:256F:*", TAG+="uaccess", ENV{LIBINPUT_IGNORE_DEVICE}="1"
+KERNEL=="uhid", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uhid"
+# uinput : nécessaire pour injecter des raccourcis clavier
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
